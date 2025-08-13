@@ -1,0 +1,88 @@
+{
+  "name": "manim",
+  "version": "2.0.0",
+  "private": true,
+  "main": "electron-main.js",
+  "scripts": {
+    "serve": "vue-cli-service serve --mode development",
+    "build": "vue-cli-service build --mode production",
+    "build:dev": "vue-cli-service build --mode development",
+    "lint": "vue-cli-service lint",
+    "electron-dev": "npm run serve & electron .",
+    "electron-build": "npm run build && electron .",
+    "dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "electronVersion": "31.3.1",
+    "appId": "com.example.myvueapp",
+    "productName": "App",
+    "files": [
+      "dist/**/*",
+      "electron-main.js"
+    ],
+    "directories": {
+      "output": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "public/favicon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "public/images/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "public/images/icon.png"
+    }
+  },
+  "dependencies": {
+    "@codemirror/lang-python": "^6.2.1",
+    "@electron/remote": "^2.1.2",
+    "axios": "^1.6.8",
+    "codemirror": "^6.0.2",
+    "core-js": "^3.8.3",
+    "monaco-editor": "^0.52.2",
+    "monaco-editor-vue3": "^0.1.10",
+    "monaco-editor-webpack-plugin": "^7.1.0",
+    "naive-ui": "^2.42.0",
+    "prismjs": "^1.30.0",
+    "vue": "^3.2.13",
+    "vue-codemirror6": "^1.3.20",
+    "vue-router": "4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.12.16",
+    "@babel/plugin-proposal-class-static-block": "^7.21.0",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-eslint": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "cross-env": "^7.0.3",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
+    "eslint": "^7.32.0",
+    "eslint-plugin-vue": "^8.0.3",
+    "microsoft-cognitiveservices-speech-sdk": "^1.36.0"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "extends": [
+      "plugin:vue/vue3-essential",
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "parser": "@babel/eslint-parser"
+    },
+    "rules": {}
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}
